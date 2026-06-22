@@ -8,51 +8,48 @@
 <title>会议助手</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;background:#f5f5f5;color:#1a1a1a;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;background:#f5f5f5;color:#1a1a1a;min-height:100vh;cursor:pointer}
 .app{padding:16px;max-width:480px;margin:0 auto}
 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.logo{font-size:17px;font-weight:600;display:flex;align-items:center;gap:7px}
+.logo{font-size:17px;font-weight:600}
 .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;background:#efefef;color:#666;border:1px solid #ddd}
 .s-active{background:#EAF3DE!important;color:#3B6D11!important;border-color:#C0DD97!important}
 .s-done{background:#E6F1FB!important;color:#185FA5!important;border-color:#B5D4F4!important}
 .card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:14px;margin-bottom:10px}
 .lbl{font-size:11px;color:#888;letter-spacing:.06em;margin-bottom:8px;font-weight:500;text-transform:uppercase}
-input[type=text],input[type=password]{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:11px 12px;font-size:16px;background:#fff;color:#1a1a1a;font-family:inherit;line-height:1.5;transition:border-color .15s;-webkit-appearance:none}
-input:focus{outline:none;border-color:#639922}
-textarea{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:11px 12px;font-size:15px;background:#fff;color:#1a1a1a;font-family:inherit;line-height:1.6;transition:border-color .15s;-webkit-appearance:none;resize:none;overflow:hidden;min-height:44px}
-textarea:focus{outline:none;border-color:#639922}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #ddd;background:#fff;color:#1a1a1a;font-family:inherit;transition:all .15s;min-height:44px;-webkit-appearance:none}
-.btn:active{opacity:.75;transform:scale(.98)}
+input[type=text],input[type=password]{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:11px 12px;font-size:16px;background:#fff;color:#1a1a1a;font-family:inherit;line-height:1.5;-webkit-appearance:none;outline:none}
+input:focus{border-color:#639922}
+textarea{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:11px 12px;font-size:15px;background:#fff;color:#1a1a1a;font-family:inherit;line-height:1.6;-webkit-appearance:none;resize:none;overflow:hidden;min-height:44px;outline:none}
+textarea:focus{border-color:#639922}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 18px;border-radius:10px;font-size:15px;font-weight:500;border:1px solid #ddd;background:#fff;color:#1a1a1a;font-family:inherit;min-height:48px;text-decoration:none;cursor:pointer;-webkit-appearance:none;user-select:none;-webkit-user-select:none}
+.btn:active{opacity:.7}
 .g{background:#639922;color:#fff;border-color:#639922}
 .r{background:#E24B4A;color:#fff;border-color:#E24B4A}
-.sm{padding:8px 13px;font-size:13px;min-height:36px}
+.sm{padding:9px 14px;font-size:13px;min-height:40px}
 .full{width:100%}
 .brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .entries{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .entry{display:flex;gap:8px;align-items:flex-start;padding:10px;background:#f8f8f8;border-radius:10px;font-size:14px;line-height:1.5}
 .entry.editing{background:#fffbe6;border:1px solid #FAC775}
 .enum{font-size:11px;color:#aaa;min-width:20px;padding-top:3px;font-weight:500;flex-shrink:0}
-.entry-ta{flex:1;border:none;background:transparent;font-size:14px;line-height:1.5;color:#1a1a1a;font-family:inherit;resize:none;overflow:hidden;padding:0;min-height:22px;-webkit-appearance:none}
-.entry-ta:focus{outline:none}
-.eactions{display:flex;gap:2px;flex-shrink:0;align-items:flex-start;padding-top:2px}
-.icon-btn{background:none;border:none;cursor:pointer;font-size:16px;padding:3px 5px;border-radius:6px;color:#bbb;line-height:1;min-width:28px;min-height:28px;display:flex;align-items:center;justify-content:center}
-.icon-btn:active{background:#e0e0e0}
+.entry-ta{flex:1;border:none;background:transparent;font-size:14px;line-height:1.5;color:#1a1a1a;font-family:inherit;resize:none;overflow:hidden;padding:0;min-height:22px;-webkit-appearance:none;outline:none}
+.del-btn{background:none;border:none;font-size:18px;color:#ccc;padding:2px 4px;min-width:28px;min-height:28px;cursor:pointer;-webkit-appearance:none;flex-shrink:0}
+.del-btn:active{color:#E24B4A}
 .mic-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f8f8f8;border-radius:14px;margin-bottom:10px;border:1px solid #e8e8e8}
-.mic-btn{width:48px;height:48px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;flex-shrink:0;background:#EAF3DE}
+.mic-btn{width:52px;height:52px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:#EAF3DE;-webkit-appearance:none;cursor:pointer}
 .mic-on{background:#E24B4A!important;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,75,74,.3)}50%{box-shadow:0 0 0 8px rgba(226,75,74,0)}}
 .interim{padding:10px 12px;background:#FAEEDA;border:1px solid #FAC775;border-radius:10px;font-size:14px;color:#633806;margin-bottom:10px;min-height:42px;line-height:1.5;font-style:italic}
 .ai-box{background:#EAF3DE;border:1px solid #C0DD97;border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px;line-height:1.75;color:#27500A}
 .ai-box h4{font-size:12px;font-weight:600;color:#3B6D11;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
-.ai-editable{width:100%;border:none;background:transparent;font-size:14px;line-height:1.75;color:#27500A;font-family:inherit;resize:none;overflow:hidden;padding:0;min-height:60px;-webkit-appearance:none}
-.ai-editable:focus{outline:none;background:rgba(255,255,255,.4);border-radius:6px;padding:6px 8px;margin:-6px -8px;width:calc(100% + 16px)}
+.ai-editable{width:100%;border:none;background:transparent;font-size:14px;line-height:1.75;color:#27500A;font-family:inherit;resize:none;overflow:hidden;padding:0;min-height:60px;-webkit-appearance:none;outline:none}
 .ai-edit-bar{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #C0DD97;flex-wrap:wrap}
 .min-panel{background:#f8f8f8;border-radius:12px;padding:14px;font-size:14px;line-height:1.75}
 .min-panel h4{font-size:14px;font-weight:600;margin:12px 0 4px}
 .min-panel h4:first-child{margin-top:0}
 .min-panel p,.min-panel li{color:#555}
 .tabs{display:flex;border:1px solid #e8e8e8;border-radius:10px;overflow:hidden;margin-bottom:10px}
-.tab{flex:1;padding:10px 4px;font-size:13px;text-align:center;cursor:pointer;background:#fff;color:#888;border:none;font-family:inherit;font-weight:500;min-height:44px}
+.tab{flex:1;padding:12px 4px;font-size:13px;text-align:center;background:#fff;color:#888;border:none;font-family:inherit;font-weight:500;min-height:48px;cursor:pointer;-webkit-appearance:none;text-decoration:none;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
 .tab.on{background:#f5f5f5;color:#1a1a1a}
 .tab:not(:last-child){border-right:1px solid #e8e8e8}
 .dot{display:inline-block;animation:blink 1s step-start infinite}
@@ -61,7 +58,8 @@ textarea:focus{outline:none;border-color:#639922}
 .err-box{background:#FCEBEB;border:1px solid #F7C1C1;border-radius:12px;padding:13px;margin-bottom:10px;font-size:13px;color:#791F1F}
 .hint{font-size:12px;color:#999;margin-top:7px;line-height:1.5}
 .hint a{color:#639922}
-.hist-item{padding:12px 14px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+.hist-item{padding:12px 14px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.hist-item:active{background:#f5f5f5}
 .hist-title{font-size:14px;font-weight:500}
 .hist-meta{font-size:12px;color:#999;margin-top:3px}
 .corrected{background:#fff3cd;border-radius:3px;padding:1px 4px;font-size:11px;color:#856404;margin-left:5px}
@@ -80,7 +78,7 @@ textarea:focus{outline:none;border-color:#639922}
       <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
       <div class="hint">仅保存在本地浏览器，不会上传。<br>获取：<a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com/settings/keys</a></div>
     </div>
-    <button class="btn g full" onclick="saveKey()">保存并继续 →</button>
+    <a class="btn g full" id="btnSaveKey">保存并继续 →</a>
   </div>
   <div id="vSetup" style="display:none">
     <div class="card">
@@ -88,16 +86,12 @@ textarea:focus{outline:none;border-color:#639922}
       <input type="text" id="mtitle" placeholder="会议主题" style="margin-bottom:8px">
       <input type="text" id="mattend" placeholder="参与者（如：张三、李四、王五）">
     </div>
-    <div id="iosTip" class="ios-tip" style="display:none">
-      &#x1F4F1; <strong>iPhone 用户提示：</strong>Safari 不支持网页麦克风录音。建议用腾讯会议自带字幕功能，会后将文字内容粘贴到「手动补充记录」框进行分析。
-    </div>
+    <div id="iosTip" class="ios-tip" style="display:none">&#x1F4F1; <strong>iPhone 用户提示：</strong>Safari 不支持网页麦克风。建议用腾讯会议字幕导出后粘贴到「手动补充记录」框。</div>
     <div class="warn">&#x1F4A1; 点击「开始记录」后浏览器会请求麦克风权限，请点击「允许」。需 Chrome / Edge（桌面端）。</div>
-    <div style="display:flex;gap:8px;margin-bottom:8px">
-      <button class="btn g full" onclick="startMeeting()">&#x25B6; 开始记录</button>
-    </div>
+    <a class="btn g full" id="btnStart" style="margin-bottom:8px">&#x25B6; 开始记录</a>
     <div style="display:flex;gap:8px">
-      <button class="btn sm full" onclick="showHistory()">&#x1F4C2; 过往会议记录</button>
-      <button class="btn sm" onclick="showApiPage()" style="flex-shrink:0">&#x2699; API Key</button>
+      <a class="btn sm full" id="btnHistory">&#x1F4C2; 过往会议记录</a>
+      <a class="btn sm" id="btnApiPage" style="flex-shrink:0">&#x2699; API Key</a>
     </div>
   </div>
   <div id="vMeeting" style="display:none">
@@ -106,7 +100,7 @@ textarea:focus{outline:none;border-color:#639922}
       <div style="font-size:12px;color:#888;margin-top:2px" id="dAttend">—</div>
     </div>
     <div class="mic-bar">
-      <button class="mic-btn" id="micBtn" onclick="toggleMic()"><span id="micIco">&#x1F399;</span></button>
+      <button class="mic-btn" id="micBtn"><span id="micIco">&#x1F399;</span></button>
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:500" id="micSt">点击麦克风开始录音</div>
         <div style="font-size:12px;color:#888;margin-top:2px" id="micSub">识别到的内容将自动添加，AI 自动纠错</div>
@@ -114,31 +108,27 @@ textarea:focus{outline:none;border-color:#639922}
     </div>
     <div class="interim" id="interimBox" style="display:none"><span id="interimTxt">正在聆听…</span></div>
     <div class="tabs">
-      <button class="tab on" id="t0" onclick="switchTab(0)">&#x1F4DD; 记录</button>
-      <button class="tab" id="t1" onclick="switchTab(1)">&#x1F916; AI 分析</button>
+      <a class="tab on" id="t0">&#x1F4DD; 记录</a>
+      <a class="tab" id="t1">&#x1F916; AI 分析</a>
     </div>
     <div id="pRec">
-      <div class="entries" id="entryList">
-        <div style="font-size:13px;color:#aaa;text-align:center;padding:16px 0">语音或手动输入的内容将出现在这里</div>
-      </div>
+      <div class="entries" id="entryList"><div style="font-size:13px;color:#aaa;text-align:center;padding:16px 0">语音或手动输入的内容将出现在这里</div></div>
       <div class="card" style="padding:12px">
         <div style="font-size:12px;color:#888;margin-bottom:8px">手动补充记录（支持粘贴大段文字）</div>
         <textarea id="noteIn" placeholder="可手动输入、或粘贴语音转文字内容" oninput="autoResize(this)" rows="3"></textarea>
-        <button class="btn g full" onclick="addManual()" style="margin-top:8px">+ 添加记录</button>
+        <a class="btn g full" id="btnAddNote" style="margin-top:8px">+ 添加记录</a>
       </div>
       <div style="font-size:12px;color:#aaa;margin-top:6px">已记录 <span id="ec">0</span> 条 · 每 3 条自动 AI 分析</div>
       <div class="brow">
-        <button class="btn sm" onclick="triggerAnalysis()">✦ 立即分析要点</button>
-        <button class="btn r sm" onclick="endMeeting()" style="margin-left:auto">⚑ 结束会议</button>
+        <a class="btn sm" id="btnAnalyze">✦ 立即分析要点</a>
+        <a class="btn r sm" id="btnEnd" style="margin-left:auto">⚑ 结束会议</a>
       </div>
     </div>
     <div id="pAI" style="display:none">
-      <div id="aiContent">
-        <div style="font-size:13px;color:#aaa;text-align:center;padding:24px 0">记录 3 条后自动触发，或点击「立即分析」</div>
-      </div>
+      <div id="aiContent"><div style="font-size:13px;color:#aaa;text-align:center;padding:24px 0">记录 3 条后自动触发，或点击「立即分析」</div></div>
       <div class="brow">
-        <button class="btn sm" onclick="switchTab(0)">← 返回记录</button>
-        <button class="btn r sm" onclick="endMeeting()" style="margin-left:auto">⚑ 结束会议</button>
+        <a class="btn sm" id="btnBackRec">← 返回记录</a>
+        <a class="btn r sm" id="btnEnd2" style="margin-left:auto">⚑ 结束会议</a>
       </div>
     </div>
   </div>
@@ -151,27 +141,27 @@ textarea:focus{outline:none;border-color:#639922}
     <div id="minContent" style="display:none">
       <div class="min-panel" id="minBody"></div>
       <div class="brow">
-        <button class="btn sm" onclick="copyMin()">&#x1F4CB; 复制全文</button>
-        <button class="btn sm" onclick="resetAll()" style="margin-left:auto">↺ 新会议</button>
+        <a class="btn sm" id="btnCopyMin">&#x1F4CB; 复制全文</a>
+        <a class="btn sm" id="btnNew" style="margin-left:auto">↺ 新会议</a>
       </div>
     </div>
   </div>
   <div id="vHistory" style="display:none">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <button class="btn sm" onclick="showSetup()">← 返回</button>
+      <a class="btn sm" id="btnBackSetup">← 返回</a>
       <span style="font-size:16px;font-weight:600">过往会议记录</span>
     </div>
     <div id="histList"></div>
   </div>
   <div id="vHistDetail" style="display:none">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <button class="btn sm" onclick="showHistory()">← 返回列表</button>
+      <a class="btn sm" id="btnBackHist">← 返回列表</a>
       <span style="font-size:16px;font-weight:600">会议详情</span>
     </div>
     <div id="histDetailBody"></div>
     <div class="brow">
-      <button class="btn sm" onclick="copyHistMin()">&#x1F4CB; 复制纪要</button>
-      <button class="btn r sm" onclick="deleteHist()" style="margin-left:auto">&#x1F5D1; 删除</button>
+      <a class="btn sm" id="btnCopyHistMin">&#x1F4CB; 复制纪要</a>
+      <a class="btn r sm" id="btnDelHist" style="margin-left:auto">&#x1F5D1; 删除</a>
     </div>
   </div>
 </div>
@@ -181,97 +171,96 @@ var recog=null,micOn=false,silTimer=null,finalBuffer='';
 var currentHistId=null,meetingContext='';
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+function tap(id,fn){var el=document.getElementById(id);if(!el)return;var fired=false;el.addEventListener('touchend',function(e){e.preventDefault();if(fired)return;fired=true;setTimeout(function(){fired=false;},400);fn();},{passive:false});el.addEventListener('click',function(){if(fired)return;fired=true;setTimeout(function(){fired=false;},400);fn();});}
 window.onload=function(){
   if(isIOS)document.getElementById('iosTip').style.display='block';
-  if(localStorage.getItem('meeting_api_key'))show('vSetup');
-  else show('vApi');
+  if(localStorage.getItem('meeting_api_key'))show('vSetup');else show('vApi');
+  tap('btnSaveKey',saveKey);tap('btnStart',startMeeting);tap('btnHistory',showHistory);tap('btnApiPage',showApiPage);
+  tap('btnAddNote',addManual);tap('btnAnalyze',function(){triggerAnalysis();});tap('btnEnd',endMeeting);tap('btnEnd2',endMeeting);
+  tap('btnBackRec',function(){switchTab(0);});tap('t0',function(){switchTab(0);});tap('t1',function(){switchTab(1);});
+  tap('btnCopyMin',copyMin);tap('btnNew',resetAll);tap('btnBackSetup',showSetup);tap('btnBackHist',showHistory);
+  tap('btnCopyHistMin',copyHistMin);tap('btnDelHist',deleteHist);tap('micBtn',toggleMic);
 };
 function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px';}
 function show(id){['vApi','vSetup','vMeeting','vDone','vHistory','vHistDetail'].forEach(function(v){document.getElementById(v).style.display=(v===id?'block':'none');});}
 function saveKey(){var k=document.getElementById('apiKey').value.trim();if(!k.startsWith('sk-')){alert('请输入有效的 API Key（以 sk- 开头）');return;}localStorage.setItem('meeting_api_key',k);show('vSetup');}
 function showApiPage(){document.getElementById('apiKey').value=localStorage.getItem('meeting_api_key')||'';show('vApi');}
 function showSetup(){show('vSetup');}
-document.addEventListener('keydown',function(e){if(e.target.id==='apiKey'&&e.key==='Enter')saveKey();if(e.target.id==='mattend'&&e.key==='Enter')startMeeting();});
-function startMeeting(){
-  mtitle=document.getElementById('mtitle').value.trim()||'未命名会议';
-  mattend=document.getElementById('mattend').value.trim()||'—';
-  meetingContext='会议主题：'+mtitle+'；参与者：'+mattend;
-  entries=[];lastAna=0;minRaw='';finalBuffer='';
-  document.getElementById('dTitle').textContent=mtitle;
-  document.getElementById('dAttend').textContent='参与者：'+mattend;
-  document.getElementById('ec').textContent='0';
-  renderEntries();
-  document.getElementById('aiContent').innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:24px 0">记录 3 条后自动触发，或点击「立即分析」</div>';
-  show('vMeeting');setSt('active','记录中');
-  if(!SR){document.getElementById('micSt').textContent=isIOS?'iOS 不支持网页麦克风':'此浏览器不支持语音识别';document.getElementById('micSub').textContent=isIOS?'请使用下方手动输入框粘贴内容':'请使用 Chrome 或 Edge';document.getElementById('micBtn').style.opacity='.4';document.getElementById('micBtn').style.pointerEvents='none';}
-}
+function startMeeting(){mtitle=document.getElementById('mtitle').value.trim()||'未命名会议';mattend=document.getElementById('mattend').value.trim()||'—';meetingContext='会议主题：'+mtitle+'；参与者：'+mattend;entries=[];lastAna=0;minRaw='';finalBuffer='';document.getElementById('dTitle').textContent=mtitle;document.getElementById('dAttend').textContent='参与者：'+mattend;document.getElementById('ec').textContent='0';renderEntries();document.getElementById('aiContent').innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:24px 0">记录 3 条后自动触发，或点击「立即分析」</div>';show('vMeeting');setSt('active','记录中');if(!SR){document.getElementById('micSt').textContent=isIOS?'iOS 不支持网页麦克风':'此浏览器不支持语音识别';document.getElementById('micSub').textContent=isIOS?'请使用下方手动输入框':'请使用 Chrome 或 Edge';document.getElementById('micBtn').style.opacity='.4';document.getElementById('micBtn').style.pointerEvents='none';}}
 function toggleMic(){if(!SR)return;micOn?stopMic():startMic();}
-function startMic(){
-  recog=new SR();recog.lang='zh-CN';recog.continuous=true;recog.interimResults=true;recog.maxAlternatives=1;
-  recog.onstart=function(){micOn=true;document.getElementById('micBtn').className='mic-btn mic-on';document.getElementById('micIco').textContent='🔴';document.getElementById('micSt').textContent='录音中，点击停止';document.getElementById('micSub').textContent='正在实时识别，停顿后 AI 自动纠错…';document.getElementById('interimBox').style.display='block';document.getElementById('interimTxt').textContent='正在聆听…';};
-  recog.onresult=function(e){var nf='',li='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)nf+=e.results[i][0].transcript;else li+=e.results[i][0].transcript;}if(nf){finalBuffer+=nf;clearTimeout(silTimer);silTimer=setTimeout(commitBuffer,2200);}document.getElementById('interimTxt').textContent=(finalBuffer?finalBuffer+' ':'')+li;};
-  recog.onerror=function(e){if(e.error==='not-allowed'){document.getElementById('micSt').textContent='麦克风权限被拒绝';document.getElementById('micSub').textContent='请在浏览器设置中允许麦克风访问';}};
-  recog.onend=function(){if(micOn){try{recog.start();}catch(x){}}else{document.getElementById('micBtn').className='mic-btn';document.getElementById('micIco').textContent='🎙';document.getElementById('micSt').textContent='点击麦克风开始录音';document.getElementById('micSub').textContent='识别到的内容将自动添加，AI 自动纠错';document.getElementById('interimBox').style.display='none';}};
-  try{recog.start();}catch(e){}
-}
+function startMic(){recog=new SR();recog.lang='zh-CN';recog.continuous=true;recog.interimResults=true;recog.maxAlternatives=1;recog.onstart=function(){micOn=true;document.getElementById('micBtn').className='mic-btn mic-on';document.getElementById('micIco').textContent='🔴';document.getElementById('micSt').textContent='录音中，点击停止';document.getElementById('micSub').textContent='正在实时识别，停顿后 AI 自动纠错…';document.getElementById('interimBox').style.display='block';document.getElementById('interimTxt').textContent='正在聆听…';};recog.onresult=function(e){var nf='',li='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)nf+=e.results[i][0].transcript;else li+=e.results[i][0].transcript;}if(nf){finalBuffer+=nf;clearTimeout(silTimer);silTimer=setTimeout(commitBuffer,2200);}document.getElementById('interimTxt').textContent=(finalBuffer?finalBuffer+' ':'')+li;};recog.onerror=function(e){if(e.error==='not-allowed'){document.getElementById('micSt').textContent='麦克风权限被拒绝';document.getElementById('micSub').textContent='请在浏览器设置中允许麦克风访问';}};recog.onend=function(){if(micOn){try{recog.start();}catch(x){}}else{document.getElementById('micBtn').className='mic-btn';document.getElementById('micIco').textContent='🎙';document.getElementById('micSt').textContent='点击麦克风开始录音';document.getElementById('micSub').textContent='识别到的内容将自动添加，AI 自动纠错';document.getElementById('interimBox').style.display='none';}};try{recog.start();}catch(e){}}
 function commitBuffer(){var txt=finalBuffer.trim();finalBuffer='';document.getElementById('interimTxt').textContent='正在聆听…';if(!txt)return;var idx=entries.length;addEntry(txt);aiCorrect(txt,idx);}
 function stopMic(){micOn=false;clearTimeout(silTimer);if(finalBuffer.trim()){var txt=finalBuffer.trim();finalBuffer='';var idx=entries.length;addEntry(txt);aiCorrect(txt,idx);}if(recog){try{recog.stop();}catch(e){}}}
-async function aiCorrect(rawText,entryIdx){
-  var prompt='你是会议记录纠错助手。语音识别文字可能有同音字错误、中英文混淆（如"配印"应为"pay in"）、专业术语错误等。请根据上下文纠正后输出纠正后的文字。若原文无明显错误直接返回原文。只输出纠正后文字，不要任何解释。\n\n'+meetingContext+'\n\n已有记录：\n'+entries.slice(0,entryIdx).join('\n')+'\n\n待纠错：'+rawText;
-  try{var corrected=(await callAPI([{role:'user',content:prompt}],300)).trim();if(corrected&&corrected!==rawText&&entries[entryIdx]!==undefined){entries[entryIdx]=corrected;renderEntries(entryIdx);}}catch(e){}
-}
+async function aiCorrect(rawText,entryIdx){var prompt='你是会议记录纠错助手。语音识别文字可能有同音字错误、中英文混淆（如"配印"应为"pay in"）、专业术语错误等。请根据上下文纠正。若原文无明显错误直接返回原文。只输出纠正后文字，不要任何解释。
+
+'+meetingContext+'
+
+已有记录：
+'+entries.slice(0,entryIdx).join('
+')+'
+
+待纠错：'+rawText;try{var c=(await callAPI([{role:'user',content:prompt}],300)).trim();if(c&&c!==rawText&&entries[entryIdx]!==undefined){entries[entryIdx]=c;renderEntries(entryIdx);}}catch(e){}}
 function addManual(){var inp=document.getElementById('noteIn'),t=inp.value.trim();if(!t)return;inp.value='';inp.style.height='auto';addEntry(t);}
 function addEntry(t){entries.push(t);renderEntries();document.getElementById('ec').textContent=entries.length;if(entries.length%3===0&&entries.length>lastAna)triggerAnalysis(true);}
-function renderEntries(correctedIdx){
-  var l=document.getElementById('entryList');
-  if(!entries.length){l.innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:16px 0">语音或手动输入的内容将出现在这里</div>';return;}
-  l.innerHTML=entries.map(function(e,i){var h=(correctedIdx===i);return'<div class="entry'+(h?' editing':'')+'" id="entry-'+i+'"><span class="enum">'+(i+1)+'</span><textarea class="entry-ta" id="eta-'+i+'" oninput="autoResize(this);saveEntryEdit('+i+',this)" rows="1">'+escHtml(e)+'</textarea>'+(h?'<span class="corrected">AI纠错</span>':'')+'<span class="eactions"><button class="icon-btn" onclick="delEntry('+i+')">🗑</button></span></div>';}).join('');
-  entries.forEach(function(_,i){var ta=document.getElementById('eta-'+i);if(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';}});
-  l.scrollTop=l.scrollHeight;
-  if(correctedIdx!==undefined){setTimeout(function(){var el=document.getElementById('entry-'+correctedIdx);if(el){el.classList.remove('editing');var b=el.querySelector('.corrected');if(b)b.remove();}},3000);}
-}
-function saveEntryEdit(i,ta){if(ta.value.trim())entries[i]=ta.value;}
+function renderEntries(correctedIdx){var l=document.getElementById('entryList');if(!entries.length){l.innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:16px 0">语音或手动输入的内容将出现在这里</div>';return;}l.innerHTML=entries.map(function(e,i){var h=(correctedIdx===i);return'<div class="entry'+(h?' editing':'')+'" id="entry-'+i+'"><span class="enum">'+(i+1)+'</span><textarea class="entry-ta" id="eta-'+i+'" oninput="autoResize(this);entries['+i+']=this.value" rows="1">'+escHtml(e)+'</textarea>'+(h?'<span class="corrected">AI纠错</span>':'')+'<button class="del-btn" ontouchend="delEntryTouch(event,'+i+')" onclick="delEntry('+i+')">&#x1F5D1;</button></div>';}).join('');entries.forEach(function(_,i){var ta=document.getElementById('eta-'+i);if(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';}});l.scrollTop=l.scrollHeight;if(correctedIdx!==undefined){setTimeout(function(){var el=document.getElementById('entry-'+correctedIdx);if(el){el.classList.remove('editing');var b=el.querySelector('.corrected');if(b)b.remove();}},3000);}}
+function delEntryTouch(e,i){e.preventDefault();delEntry(i);}
 function delEntry(i){entries.splice(i,1);renderEntries();document.getElementById('ec').textContent=entries.length;}
 function switchTab(n){document.getElementById('t0').classList.toggle('on',n===0);document.getElementById('t1').classList.toggle('on',n===1);document.getElementById('pRec').style.display=n===0?'block':'none';document.getElementById('pAI').style.display=n===1?'block':'none';}
-async function callAPI(messages,maxTokens){
-  var key=localStorage.getItem('meeting_api_key')||'';
-  var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:maxTokens||1000,messages:messages})});
-  if(!res.ok){var err=await res.json().catch(function(){return{};});throw new Error((err.error&&err.error.message)||'HTTP '+res.status);}
-  var data=await res.json();return data.content.map(function(c){return c.text||'';}).join('');
-}
-async function triggerAnalysis(auto){
-  if(!entries.length)return;lastAna=entries.length;switchTab(1);
-  var box=document.getElementById('aiContent');
-  box.innerHTML='<div class="ai-box"><h4>✦ AI 正在分析<span class="dot">…</span></h4></div>';
-  var prompt='你是专业会议助手。以下是会议「'+mtitle+'」的记录（共'+entries.length+'条），请用中文：\n1. 提炼3-5个核心要点（每点一句话）\n2. 提出2-3个值得进一步讨论的问题或建议\n\n记录：\n'+entries.map(function(e,i){return(i+1)+'. '+e;}).join('\n')+'\n\n格式（不要用markdown代码块）：\n【核心要点】\n- 要点\n\n【建议讨论】\n- 问题或建议';
-  try{
-    var txt=await callAPI([{role:'user',content:prompt}],1000);
-    box.innerHTML='<div class="ai-box"><h4><span>✦ AI 分析 · '+entries.length+' 条记录</span><span style="font-size:11px;font-weight:400;color:#639922">可直接编辑</span></h4><textarea class="ai-editable" id="aiEditable" oninput="autoResize(this)" rows="6">'+escHtml(txt)+'</textarea><div class="ai-edit-bar"><button class="btn g sm" onclick="copyAIAnalysis()">&#x1F4CB; 复制分析结果</button><button class="btn sm" onclick="triggerAnalysis()" style="margin-left:auto">↺ 重新分析</button></div></div>';
-    setTimeout(function(){var ta=document.getElementById('aiEditable');if(ta)autoResize(ta);},50);
-  }catch(e){box.innerHTML='<div class="err-box"><strong>分析失败</strong><br>'+e.message+'</div>';}
-}
-function copyAIAnalysis(){var ta=document.getElementById('aiEditable');if(!ta)return;navigator.clipboard.writeText(ta.value).then(function(){var btn=event.target.closest('button'),orig=btn.textContent;btn.textContent='✓ 已复制';setTimeout(function(){btn.textContent=orig;},2000);});}
+async function callAPI(messages,maxTokens){var key=localStorage.getItem('meeting_api_key')||'';var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:maxTokens||1000,messages:messages})});if(!res.ok){var err=await res.json().catch(function(){return{};});throw new Error((err.error&&err.error.message)||'HTTP '+res.status);}var data=await res.json();return data.content.map(function(c){return c.text||'';}).join('');}
+async function triggerAnalysis(auto){if(!entries.length)return;lastAna=entries.length;switchTab(1);var box=document.getElementById('aiContent');box.innerHTML='<div class="ai-box"><h4>✦ AI 正在分析<span class="dot">…</span></h4></div>';var prompt='你是专业会议助手。以下是会议「'+mtitle+'」的记录（共'+entries.length+'条），请用中文：
+1. 提炼3-5个核心要点（每点一句话）
+2. 提出2-3个值得进一步讨论的问题或建议
+
+记录：
+'+entries.map(function(e,i){return(i+1)+'. '+e;}).join('
+')+'
+
+格式（不要用markdown代码块）：
+【核心要点】
+- 要点
+
+【建议讨论】
+- 问题或建议';try{var txt=await callAPI([{role:'user',content:prompt}],1000);box.innerHTML='<div class="ai-box"><h4><span>✦ AI 分析 · '+entries.length+' 条</span><span style="font-size:11px;font-weight:400;color:#639922">可直接编辑</span></h4><textarea class="ai-editable" id="aiEditable" oninput="autoResize(this)" rows="6">'+escHtml(txt)+'</textarea><div class="ai-edit-bar"><a class="btn g sm" id="btnCopyAI">&#x1F4CB; 复制分析结果</a><a class="btn sm" id="btnReAna" style="margin-left:auto">↺ 重新分析</a></div></div>';setTimeout(function(){var ta=document.getElementById('aiEditable');if(ta)autoResize(ta);tap('btnCopyAI',copyAIAnalysis);tap('btnReAna',function(){triggerAnalysis();});},50);}catch(e){box.innerHTML='<div class="err-box"><strong>分析失败</strong><br>'+e.message+'</div>';}}
+function copyAIAnalysis(){var ta=document.getElementById('aiEditable');if(!ta)return;navigator.clipboard.writeText(ta.value).then(function(){showCopied('btnCopyAI');});}
 function setSt(t,l){var el=document.getElementById('sb');el.textContent=l;el.className='badge'+(t==='active'?' s-active':t==='done'?' s-done':'');}
-async function endMeeting(){
-  stopMic();var now=new Date();var ds=now.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});var ts=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('dTitle2').textContent=mtitle;document.getElementById('dAttend2').textContent='参与者：'+mattend;
-  show('vDone');setSt('done','已结束');document.getElementById('minLoading').style.display='block';document.getElementById('minContent').style.display='none';
-  var prompt='你是专业会议秘书。请根据以下记录生成结构化中文会议纪要。\n\n会议主题：'+mtitle+'\n参与者：'+mattend+'\n日期：'+ds+' '+ts+'\n记录（共'+entries.length+'条）：\n'+entries.map(function(e,i){return(i+1)+'. '+e;}).join('\n')+'\n\n请生成包含以下四部分的会议纪要，不要使用markdown代码块：\n\n## 会议概述\n（一段话概括）\n\n## 主要讨论内容\n- 议题及讨论情况\n\n## 会议决议\n- 决议（若无写"本次为讨论性质，暂无正式决议"）\n\n## 后续行动项\n- [ ] 行动项（负责人：xxx）';
-  try{minRaw=await callAPI([{role:'user',content:prompt}],1500);renderMin(minRaw,ds,ts);saveMeeting(ds,ts);}
-  catch(e){minRaw='';document.getElementById('minBody').innerHTML='<div class="err-box"><strong>纪要生成失败</strong><br>'+e.message+'</div>';}
-  document.getElementById('minLoading').style.display='none';document.getElementById('minContent').style.display='block';
-}
-function renderMin(txt,ds,ts){
-  var body=document.getElementById('minBody');
-  var html='<div style="margin-bottom:10px"><div style="font-size:15px;font-weight:600">'+escHtml(mtitle)+'</div><div style="font-size:12px;color:#888;margin-top:3px">'+ds+' '+ts+' · 参与者：'+escHtml(mattend)+'</div></div><div style="height:1px;background:#e8e8e8;margin-bottom:10px"></div>';
-  txt.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l.startsWith('## '))html+='<h4>'+escHtml(l.slice(3))+'</h4>';else if(l.startsWith('- [ ]')||l.startsWith('- [x]')){var done=l.startsWith('- [x]');html+='<div style="display:flex;gap:7px;padding:3px 0;color:#555"><span>'+(done?'☑':'☐')+'</span><span>'+escHtml(l.slice(6).trim())+'</span></div>';}else if(l.startsWith('- '))html+='<li style="margin-left:16px;color:#555">'+escHtml(l.slice(2))+'</li>';else html+='<p style="color:#555">'+escHtml(l)+'</p>';});
-  body.innerHTML=html;
-}
-function copyMin(){navigator.clipboard.writeText(mtitle+'\n参与者：'+mattend+'\n\n'+minRaw).then(function(){var btn=event.target.closest('button'),orig=btn.textContent;btn.textContent='✓ 已复制';setTimeout(function(){btn.textContent=orig;},2000);});}
+async function endMeeting(){stopMic();var now=new Date();var ds=now.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});var ts=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});document.getElementById('dTitle2').textContent=mtitle;document.getElementById('dAttend2').textContent='参与者：'+mattend;show('vDone');setSt('done','已结束');document.getElementById('minLoading').style.display='block';document.getElementById('minContent').style.display='none';var prompt='你是专业会议秘书。请根据以下记录生成结构化中文会议纪要。
+
+会议主题：'+mtitle+'
+参与者：'+mattend+'
+日期：'+ds+' '+ts+'
+记录（共'+entries.length+'条）：
+'+entries.map(function(e,i){return(i+1)+'. '+e;}).join('
+')+'
+
+请生成包含以下四部分的会议纪要，不要使用markdown代码块：
+
+## 会议概述
+（一段话概括）
+
+## 主要讨论内容
+- 议题及讨论情况
+
+## 会议决议
+- 决议（若无写"本次为讨论性质，暂无正式决议"）
+
+## 后续行动项
+- [ ] 行动项（负责人：xxx）';try{minRaw=await callAPI([{role:'user',content:prompt}],1500);renderMin(minRaw,ds,ts);saveMeeting(ds,ts);}catch(e){minRaw='';document.getElementById('minBody').innerHTML='<div class="err-box"><strong>纪要生成失败</strong><br>'+e.message+'</div>';}document.getElementById('minLoading').style.display='none';document.getElementById('minContent').style.display='block';}
+function renderMin(txt,ds,ts){var body=document.getElementById('minBody');var html='<div style="margin-bottom:10px"><div style="font-size:15px;font-weight:600">'+escHtml(mtitle)+'</div><div style="font-size:12px;color:#888;margin-top:3px">'+ds+' '+ts+' · 参与者：'+escHtml(mattend)+'</div></div><div style="height:1px;background:#e8e8e8;margin-bottom:10px"></div>';txt.split('
+').forEach(function(l){l=l.trim();if(!l)return;if(l.startsWith('## '))html+='<h4>'+escHtml(l.slice(3))+'</h4>';else if(l.startsWith('- [ ]')||l.startsWith('- [x]')){var done=l.startsWith('- [x]');html+='<div style="display:flex;gap:7px;padding:3px 0;color:#555"><span>'+(done?'☑':'☐')+'</span><span>'+escHtml(l.slice(6).trim())+'</span></div>';}else if(l.startsWith('- '))html+='<li style="margin-left:16px;color:#555">'+escHtml(l.slice(2))+'</li>';else html+='<p style="color:#555">'+escHtml(l)+'</p>';});body.innerHTML=html;}
+function copyMin(){navigator.clipboard.writeText(mtitle+'
+参与者：'+mattend+'
+
+'+minRaw).then(function(){showCopied('btnCopyMin');});}
+function showCopied(id){var el=document.getElementById(id);if(!el)return;var orig=el.textContent;el.textContent='✓ 已复制';setTimeout(function(){el.textContent=orig;},2000);}
 function saveMeeting(ds,ts){var id='meeting_'+Date.now();localStorage.setItem(id,JSON.stringify({id:id,title:mtitle,attendees:mattend,date:ds,time:ts,entries:entries.slice(),minutes:minRaw}));var idx=JSON.parse(localStorage.getItem('meeting_index')||'[]');idx.unshift(id);localStorage.setItem('meeting_index',JSON.stringify(idx));}
-function showHistory(){var idx=JSON.parse(localStorage.getItem('meeting_index')||'[]');var el=document.getElementById('histList');if(!idx.length){el.innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:30px 0">暂无历史会议记录</div>';show('vHistory');return;}el.innerHTML=idx.map(function(id){var r=JSON.parse(localStorage.getItem(id)||'{}');if(!r.id)return'';return'<div class="hist-item" onclick="showHistDetail(''+id+'')"><div class="hist-title">'+escHtml(r.title||'未命名')+'</div><div class="hist-meta">'+(r.date||'')+(r.time?' '+r.time:'')+'  ·  参与者：'+escHtml(r.attendees||'—')+'  ·  '+((r.entries&&r.entries.length)||0)+' 条记录</div></div>';}).join('');show('vHistory');}
-function showHistDetail(id){currentHistId=id;var r=JSON.parse(localStorage.getItem(id)||'{}');var html='<div class="card" style="padding:10px 14px;margin-bottom:10px"><div style="font-size:14px;font-weight:600">'+escHtml(r.title||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+(r.date||'')+' '+(r.time||'')+' · 参与者：'+escHtml(r.attendees||'—')+'</div></div>';if(r.entries&&r.entries.length){html+='<div class="card"><div class="lbl">会议记录（'+r.entries.length+' 条）</div>';html+=r.entries.map(function(e,i){return'<div class="entry" style="margin-bottom:4px"><span class="enum">'+(i+1)+'</span><span style="flex:1;font-size:14px">'+escHtml(e)+'</span></div>';}).join('');html+='</div>';}if(r.minutes){html+='<div class="lbl" style="margin-bottom:8px">会议纪要</div><div class="min-panel">';r.minutes.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l.startsWith('## '))html+='<h4>'+escHtml(l.slice(3))+'</h4>';else if(l.startsWith('- [ ]')||l.startsWith('- [x]')){var done=l.startsWith('- [x]');html+='<div style="display:flex;gap:7px;padding:3px 0;color:#555"><span>'+(done?'☑':'☐')+'</span><span>'+escHtml(l.slice(6).trim())+'</span></div>';}else if(l.startsWith('- '))html+='<li style="margin-left:16px;color:#555">'+escHtml(l.slice(2))+'</li>';else html+='<p style="color:#555">'+escHtml(l)+'</p>';});html+='</div>';}document.getElementById('histDetailBody').innerHTML=html;show('vHistDetail');}
-function copyHistMin(){var r=JSON.parse(localStorage.getItem(currentHistId)||'{}');navigator.clipboard.writeText((r.title||'')+'\n参与者：'+(r.attendees||'')+(r.date?'\n日期：'+r.date+' '+(r.time||''):'')+'\n\n'+(r.minutes||'')).then(function(){var btn=event.target.closest('button'),orig=btn.textContent;btn.textContent='✓ 已复制';setTimeout(function(){btn.textContent=orig;},2000);});}
+function showHistory(){var idx=JSON.parse(localStorage.getItem('meeting_index')||'[]');var el=document.getElementById('histList');if(!idx.length){el.innerHTML='<div style="font-size:13px;color:#aaa;text-align:center;padding:30px 0">暂无历史会议记录</div>';show('vHistory');return;}el.innerHTML=idx.map(function(id){var r=JSON.parse(localStorage.getItem(id)||'{}');if(!r.id)return'';return'<div class="hist-item" data-id="'+id+'"><div class="hist-title">'+escHtml(r.title||'未命名')+'</div><div class="hist-meta">'+(r.date||'')+(r.time?' '+r.time:'')+'  ·  参与者：'+escHtml(r.attendees||'—')+'  ·  '+((r.entries&&r.entries.length)||0)+' 条记录</div></div>';}).join('');idx.forEach(function(id){var items=document.querySelectorAll('[data-id="'+id+'"]');items.forEach(function(item){var fired=false;item.addEventListener('touchend',function(e){e.preventDefault();if(fired)return;fired=true;setTimeout(function(){fired=false;},400);showHistDetail(id);},{passive:false});item.addEventListener('click',function(){if(fired)return;fired=true;setTimeout(function(){fired=false;},400);showHistDetail(id);});});});show('vHistory');}
+function showHistDetail(id){currentHistId=id;var r=JSON.parse(localStorage.getItem(id)||'{}');var html='<div class="card" style="padding:10px 14px;margin-bottom:10px"><div style="font-size:14px;font-weight:600">'+escHtml(r.title||'')+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+(r.date||'')+' '+(r.time||'')+' · 参与者：'+escHtml(r.attendees||'—')+'</div></div>';if(r.entries&&r.entries.length){html+='<div class="card"><div class="lbl">会议记录（'+r.entries.length+' 条）</div>';html+=r.entries.map(function(e,i){return'<div class="entry" style="margin-bottom:4px"><span class="enum">'+(i+1)+'</span><span style="flex:1;font-size:14px">'+escHtml(e)+'</span></div>';}).join('');html+='</div>';}if(r.minutes){html+='<div class="lbl" style="margin-bottom:8px">会议纪要</div><div class="min-panel">';r.minutes.split('
+').forEach(function(l){l=l.trim();if(!l)return;if(l.startsWith('## '))html+='<h4>'+escHtml(l.slice(3))+'</h4>';else if(l.startsWith('- [ ]')||l.startsWith('- [x]')){var done=l.startsWith('- [x]');html+='<div style="display:flex;gap:7px;padding:3px 0;color:#555"><span>'+(done?'☑':'☐')+'</span><span>'+escHtml(l.slice(6).trim())+'</span></div>';}else if(l.startsWith('- '))html+='<li style="margin-left:16px;color:#555">'+escHtml(l.slice(2))+'</li>';else html+='<p style="color:#555">'+escHtml(l)+'</p>';});html+='</div>';}document.getElementById('histDetailBody').innerHTML=html;show('vHistDetail');}
+function copyHistMin(){var r=JSON.parse(localStorage.getItem(currentHistId)||'{}');navigator.clipboard.writeText((r.title||'')+'
+参与者：'+(r.attendees||'')+(r.date?'
+日期：'+r.date+' '+(r.time||''):'')+ '
+
+'+(r.minutes||'')).then(function(){showCopied('btnCopyHistMin');});}
 function deleteHist(){if(!confirm('确认删除此会议记录？'))return;localStorage.removeItem(currentHistId);var idx=JSON.parse(localStorage.getItem('meeting_index')||'[]').filter(function(id){return id!==currentHistId;});localStorage.setItem('meeting_index',JSON.stringify(idx));currentHistId=null;showHistory();}
 function resetAll(){entries=[];lastAna=0;minRaw='';finalBuffer='';document.getElementById('mtitle').value='';document.getElementById('mattend').value='';document.getElementById('ec').textContent='0';renderEntries();setSt('idle','未开始');switchTab(0);show('vSetup');}
 function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
